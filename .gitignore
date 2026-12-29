@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+dist/
+static/wasm/
+static/vision_bundle.mjs
+static/*-license.txt
