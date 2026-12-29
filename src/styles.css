@@ -1,0 +1,153 @@
+@import 'tailwindcss' source('./');
+
+@font-face {
+  font-family: Space;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mono;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: Space, system-ui, sans-serif;
+  --font-mono: Mono, monospace;
+  --color-muted: #bfbdcd;
+  --color-line: #ffffff24;
+  --color-accent: #c5b7ff;
+}
+@custom-variant compact (@media (max-width:700px));
+@custom-variant tiny (@media (max-width:360px));
+@custom-variant short (@media (max-height:550px) and (orientation:landscape));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --edge: clamp(16px, 3.5vw, 58px);
+    --inset: clamp(14px, 3.8vh, 42px);
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-[#06060c] text-[#faf9ff] leading-[1.45] font-[450] overscroll-none;
+  }
+  button {
+    @apply relative flex min-h-[46px] min-w-[46px] cursor-pointer touch-manipulation items-center justify-center gap-[9px] rounded-full text-[15px] font-[550] disabled:cursor-default disabled:opacity-[.42];
+    line-height: normal;
+    transition:
+      background 0.18s,
+      transform 0.18s,
+      opacity 0.2s;
+  }
+  button:enabled:active {
+    transform: scale(0.95);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  svg {
+    @apply size-[21px] shrink-0 fill-none stroke-current stroke-[1.7];
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  dialog p {
+    @apply text-[15px] text-muted;
+  }
+  header {
+    top: max(var(--inset), env(safe-area-inset-top));
+    left: max(var(--edge), env(safe-area-inset-left));
+    right: max(var(--edge), env(safe-area-inset-right));
+  }
+  header button {
+    @apply pointer-events-auto border border-line bg-[#14141bc9] backdrop-blur-[18px];
+  }
+}
+
+@layer components {
+  .centered {
+    @apply absolute left-1/2 w-max max-w-[95%] -translate-x-1/2 -translate-y-1/2 text-center;
+  }
+  .primary {
+    @apply bg-[#faf9ff] text-[#100f16] tracking-[-.035em] font-[650];
+  }
+  .prompt {
+    @apply pointer-events-none w-max max-w-[min(92vw,510px)] rounded-[24px] border border-line px-[19px] py-[11px] text-center text-[15px] leading-[1.4] text-balance backdrop-blur-[18px] compact:text-[14px] short:text-[13px] short:px-[13px] short:py-[7px];
+  }
+  .diagram {
+    @apply h-[54px] w-[65px] stroke-[2.2] compact:w-[52px];
+  }
+  .diagram circle {
+    fill: #171720;
+  }
+  .setting {
+    @apply flex min-h-14 w-full items-center justify-start gap-3 rounded-[10px] px-1 text-[16px] font-medium;
+    line-height: normal;
+  }
+  .setting[aria-pressed]:after {
+    content: '';
+    width: 38px;
+    height: 22px;
+    margin-left: auto;
+    border-radius: 20px;
+    background: radial-gradient(circle at 11px 11px, white 7px, transparent 8px), #43434d;
+  }
+  .setting[aria-pressed='true']:after {
+    background:
+      radial-gradient(circle at 27px 11px, #17151e 7px, transparent 8px), var(--color-accent);
+  }
+}
+
+#intro {
+  background: radial-gradient(ellipse at 50% 50%, #131428 0%, #080811 54%, #050508 100%);
+}
+#camera {
+  box-shadow:
+    0 0 0 5px #ffffff0d,
+    0 0 48px #a198fb21;
+}
+#camera svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.9;
+}
+#log {
+  top: calc(var(--inset) + env(safe-area-inset-top) + 62px);
+}
+.bottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  bottom: max(var(--inset), env(safe-area-inset-bottom));
+}
+#record:before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff6c7e;
+}
+#record[aria-pressed='true']:before {
+  background: white;
+  border-radius: 2px;
+}
+@media (hover: hover) {
+  header button:enabled:hover,
+  .dock button:enabled:hover:not([aria-pressed='true']) {
+    background: #353543ed;
+  }
+  dialog button:hover {
+    background: #ffffff20;
+  }
+  .primary:hover {
+    background: #ebe7ff;
+    transform: translateY(-2px);
+  }
+}
