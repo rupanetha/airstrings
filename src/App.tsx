@@ -59,6 +59,53 @@ export default function App() {
     session?.pauseTracking(!!dialog);
   }, [dialog, session]);
 
+  useEffect(() => {
+    function keydown(event: KeyboardEvent) {
+      if (dialog || event.repeat || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (event.metaKey || event.ctrlKey) {
+        if (session && key === 'z') {
+          event.preventDefault();
+          session.undo();
+        }
+        return;
+      }
+      if (key === 'm') toggleMute();
+      if (key === 'escape' && loading) stop();
+      if (!session) return;
+      switch (key) {
+        case 'p':
+          session.select('play');
+          break;
+        case 'd':
+          session.select('draw');
+          break;
+        case 'e':
+          session.select('erase');
+          break;
+        case 'c':
+          session.clear();
+          break;
+        case 'r':
+          session.reset();
+          break;
+        case 'l':
+          toggle('showLog');
+          break;
+        case 'h':
+          toggle('showHands');
+          break;
+        case 'f':
+          void fullscreen();
+          break;
+        default:
+          if (/^[1-9]$/.test(key)) session.playNote(Number(key) - 1);
+      }
+    }
+    document.addEventListener('keydown', keydown);
+    return () => document.removeEventListener('keydown', keydown);
+  }, [dialog, loading, session, stop, volume]);
+
   return (
     <>
       <main
